@@ -67,3 +67,234 @@ nav {
   flex-wrap: wrap;
   align-items: center;
 }
+
+/* ---- 本地补证册预审 ---- */
+.intake-section {
+  border: 2px solid #2f7d4f;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0.9rem 1rem;
+  margin: 1.2rem 0;
+}
+.intake-section h2 {
+  margin-top: 0;
+  color: #1d5c39;
+}
+.intake-section h2 small {
+  font-size: 0.62em;
+  font-weight: 400;
+  color: #5a6b7d;
+}
+.intake-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+.intake-file-label {
+  font-weight: 700;
+}
+.intake-file-label input[type='file'] {
+  display: block;
+  margin-top: 0.3rem;
+  max-width: 100%;
+}
+.intake-album {
+  flex: 1 1 320px;
+  min-width: 260px;
+  margin: 0;
+  font-size: 0.92em;
+  background: #eef6f0;
+  border: 1px solid #c4e0cf;
+  border-radius: 5px;
+  padding: 0.45rem 0.6rem;
+}
+.intake-meter {
+  font-size: 0.82em;
+  color: #33475b;
+  background: #f0f4f8;
+  border: 1px solid #d4dee8;
+  border-radius: 5px;
+  padding: 0.4rem 0.6rem;
+  margin: 0.6rem 0;
+}
+.intake-meter.over {
+  background: #fdecea;
+  border-color: #e57373;
+  color: #b71c1c;
+  font-weight: 700;
+}
+.meter-warn {
+  font-weight: 800;
+}
+.intake-framebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.5rem 0;
+}
+.intake-framebar-label {
+  font-weight: 700;
+  margin-right: 0.2rem;
+}
+.intake-frame-btn.frame-ok {
+  border-color: #2f7d4f;
+  box-shadow: inset 0 0 0 1px #2f7d4f;
+}
+.intake-frame-btn.frame-bad {
+  background: #fdecea;
+  border-color: #c62828;
+  color: #b71c1c;
+  font-weight: 700;
+}
+.intake-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.6rem;
+  font-weight: 600;
+}
+.intake-jump input {
+  width: 4.5rem;
+  padding: 0.3rem;
+}
+.intake-grid-wrap {
+  margin: 0.4rem 0 0.6rem;
+}
+.intake-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr));
+  gap: 0.2rem;
+  max-height: 9.5rem;
+  overflow: auto;
+  border: 1px solid #d4dee8;
+  border-radius: 5px;
+  padding: 0.4rem;
+  background: #fafbfc;
+}
+.intake-grid-btn {
+  margin: 0;
+  padding: 0.25rem 0;
+  font-size: 0.85em;
+}
+.intake-grid-btn.frame-ok {
+  background: #e3f4e9;
+  border-color: #2f7d4f;
+}
+.intake-grid-btn.frame-bad {
+  background: #fdecea;
+  border-color: #c62828;
+  color: #b71c1c;
+  font-weight: 700;
+}
+.intake-view {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+#intake-canvas {
+  width: 320px;
+  max-width: 100%;
+  border: 1px solid #b8c6d4;
+  border-radius: 4px;
+}
+.intake-resultcol {
+  flex: 1 1 320px;
+  min-width: 260px;
+}
+.intake-status {
+  border-radius: 5px;
+  padding: 0.55rem 0.7rem;
+  margin: 0 0 0.5rem;
+  border: 1px solid #d4dee8;
+  background: #f0f4f8;
+  font-weight: 600;
+}
+.intake-status.tone-ok {
+  background: #e8f5ec;
+  border-color: #9ccfb0;
+  color: #1d5c39;
+}
+.intake-status.tone-bad,
+.intake-status.tone-error {
+  background: #fdecea;
+  border-color: #e57373;
+  color: #b71c1c;
+}
+.intake-status.tone-loading {
+  background: #fff7e6;
+  border-color: #f0c674;
+  color: #8a4b00;
+}
+.intake-bad-detail {
+  background: #fff3f2;
+  border: 1px dashed #c62828;
+  border-radius: 5px;
+  padding: 0.55rem 0.7rem;
+  color: #8e1b1b;
+  font-size: 0.92em;
+}
+.intake-hint {
+  font-size: 0.82em;
+  color: #5a6b7d;
+}
+.intake-candidates {
+  margin-top: 0.8rem;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 0.6rem;
+}
+.intake-candidates h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+.intake-candidates h3 small {
+  font-weight: 400;
+  color: #5a6b7d;
+  font-size: 0.8em;
+}
+.intake-candidates ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.intake-candidates li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #d4dee8;
+  border-radius: 5px;
+  padding: 0.35rem 0.6rem;
+  background: #fafbfc;
+  font-size: 0.9em;
+}
+.intake-candidates code {
+  color: #5a6b7d;
+  font-size: 0.85em;
+}
+.candidate-badge {
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+.candidate-badge.cam-front {
+  background: #c62828;
+}
+.candidate-badge.cam-side {
+  background: #1565c0;
+}
+.intake-empty {
+  color: #7a8aa0;
+}
+@media (max-width: 640px) {
+  #intake-canvas {
+    width: 100%;
+  }
+}

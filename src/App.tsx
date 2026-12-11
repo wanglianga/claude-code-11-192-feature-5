@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { resetClips, type FrameResult } from './video';
 import { Review, ReceiptView, type Receipt } from './review';
+import { IntakeReview } from './intake/IntakeReview';
 
 // 本轮给定的核对点（比赛帧，从 0 开始，24 帧/秒）。
 export const CHECKPOINTS = [8, 10, 12, 32, 46, 70];
@@ -59,6 +60,13 @@ export default function App() {
 
   const openReceipt = receipts.find(r => r.id === openReceiptId) ?? null;
 
+  // 补证预审区的“回查已签判线凭证”：在同一页打开最近一张已签凭证并滚动到凭证栏。
+  // 预审组件只读写自己的内存状态，绝不会调用 sign 或改写 RECEIPT_KEY。
+  const openLatestReceipt = useCallback(() => {
+    if (receipts.length > 0) setOpenReceiptId(receipts[0].id);
+    document.getElementById('signed-receipts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [receipts]);
+
   return (
     <main>
       <h1>轮滑赛终点录像双机位复核席</h1>
@@ -90,7 +98,11 @@ export default function App() {
         </button>
       </nav>
       <Review point={point} round={round} frameCache={frameCache} onSign={sign} />
-      <section aria-label="已签凭证">
+
+      {/* 本轮新增：外场边裁相机原尺寸连拍册的本地补证预审（与已签证据同页，互不改写）。 */}
+      <IntakeReview onOpenOldReceipt={openLatestReceipt} />
+
+      <section id="signed-receipts" aria-label="已签凭证">
         <h2>已签凭证（{receipts.length}）</h2>
         <button id="history" type="button" disabled={receipts.length === 0} onClick={() => setOpenReceiptId(receipts[0]?.id ?? null)}>
           打开最近凭证

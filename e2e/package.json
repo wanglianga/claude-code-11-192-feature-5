@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "serve": "node serve.mjs ../dist 8901 traffic.jsonl",
-    "verify": "node verify.mjs"
+    "verify": "node verify.mjs",
+    "verify:intake": "node intake-verify.mjs",
+    "verify:all": "node verify.mjs && node intake-verify.mjs"
   },
   "dependencies": {
     "playwright": "1.49.1"

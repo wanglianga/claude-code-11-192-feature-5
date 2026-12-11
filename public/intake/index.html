@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>终点补证册预审</title>
+    <style>
+      body { font: 16px system-ui, sans-serif; margin: 1rem; color: #17253b; background: #f6f8fa; }
+      button, input { margin: .2rem; padding: .35rem .65rem; }
+      button:disabled { opacity: .55; cursor: not-allowed; }
+      h1 { font-size: 1.4rem; }
+      .card { border: 2px solid #2f7d4f; border-radius: 8px; background: #fff; padding: .9rem 1rem; margin: .8rem 0; }
+      #album { display: block; font-weight: 700; background: #eef6f0; border: 1px solid #c4e0cf; border-radius: 5px; padding: .45rem .6rem; margin: .5rem 0; }
+      #intake-meter { font-size: .85em; background: #f0f4f8; border: 1px solid #d4dee8; border-radius: 5px; padding: .4rem .6rem; margin: .5rem 0; }
+      #intake-meter.over { background: #fdecea; border-color: #e57373; color: #b71c1c; font-weight: 700; }
+      #status { border-radius: 5px; padding: .55rem .7rem; border: 1px solid #d4dee8; background: #f0f4f8; font-weight: 600; min-height: 1.4em; }
+      #status.tone-ok { background: #e8f5ec; border-color: #9ccfb0; color: #1d5c39; }
+      #status.tone-bad, #status.tone-error { background: #fdecea; border-color: #e57373; color: #b71c1c; }
+      #status.tone-loading { background: #fff7e6; border-color: #f0c674; color: #8a4b00; }
+      #intake-bad { background: #fff3f2; border: 1px dashed #c62828; border-radius: 5px; padding: .55rem .7rem; color: #8e1b1b; }
+      #intake-canvas { width: 320px; max-width: 100%; border: 1px solid #b8c6d4; border-radius: 4px; background: #16263b; }
+      .view { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-start; }
+      .col { flex: 1 1 320px; min-width: 260px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr)); gap: .2rem; max-height: 9rem; overflow: auto; border: 1px solid #d4dee8; border-radius: 5px; padding: .4rem; background: #fafbfc; }
+      .grid button { margin: 0; padding: .25rem 0; font-size: .85em; }
+      .frame-bad { background: #fdecea !important; border-color: #c62828 !important; color: #b71c1c; font-weight: 700; }
+      .frame-ok { box-shadow: inset 0 0 0 1px #2f7d4f; }
+      #proof { display: flex; gap: .6rem; flex-wrap: wrap; }
+      #proof img { width: 160px; height: 90px; border: 1px solid #999; }
+      #candidates li { margin: .15rem 0; }
+      .badge { padding: .1rem .5rem; border-radius: 999px; color: #fff; font-size: .85em; font-weight: 700; }
+      .cam-front { background: #c62828; }
+      .cam-side { background: #1565c0; }
+      code { color: #5a6b7d; font-size: .85em; }
+    </style>
+  </head>
+  <body>
+    <h1>终点补证册预审（本地 · 逐帧校验）</h1>
+    <div class="card">
+      <label>选补证册 <input id="file" type="file" accept=".racepack" /></label>
+      <output id="album">尚未选择补证册</output>
+      <div id="intake-meter" data-resident="0" data-peak="0" data-read="0" data-calls="0">原件字节记账：等待选册</div>
+      <div>
+        <span>邻近三帧：</span>
+        <button type="button" data-frame="45" id="frame-45" disabled>第 45 帧</button>
+        <button type="button" data-frame="46" id="frame-46" disabled>第 46 帧</button>
+        <button type="button" data-frame="47" id="frame-47" disabled>第 47 帧</button>
+        <label>远跳帧号 <input id="frame-input" type="number" min="0" max="47" value="45" style="width:4.5rem" />
+          <button type="button" id="jump" disabled>直达该帧</button>
+        </label>
+      </div>
+      <div id="grid-wrap" hidden>
+        <span>本册全部帧：</span>
+        <div class="grid" id="frame-grid"></div>
+      </div>
+      <div class="view" style="margin-top:.6rem">
+        <canvas id="intake-canvas" width="320" height="180" aria-label="补证册当前帧实际照片"></canvas>
+        <div class="col">
+          <p id="status" role="status" aria-live="polite" data-tone="idle">尚未选择补证册。</p>
+          <p id="intake-bad" role="alert" hidden></p>
+          <p style="font-size:.85em;color:#5a6b7d">仅当帧 PNG 的 SHA-256 与目录登记值一致时才成为补证候选；坏帧只影响它自己。本页不读取整册，同时持有的原件字节不超过 600 KiB。</p>
+        </div>
+      </div>
+      <div id="candidates">
+        <strong>补证候选：</strong>
+        <ul id="candidate-list"><li>尚无核验通过的候选帧。</li></ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.1rem">旧判线凭证（已签发 R1 · 正面/侧面 8）</h2>
+      <button id="old" type="button">回查原凭证</button>
+      <p id="prior"></p>
+      <section id="proof" hidden>
+        <img src="signed-front.png" alt="原判线凭证 正面 8" width="160" height="90" />
+        <img src="signed-side.png" alt="原判线凭证 侧面 8" width="160" height="90" />
+      </section>
+    </div>
+
+    <script type="module" src="intake.js"></script>
+  </body>
+</html>
